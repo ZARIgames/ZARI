@@ -43,7 +43,7 @@ footer{text-align:center;padding:10px 16px 34px;opacity:.8;font-size:14px}footer
    ============================================================ */
 const SITE={
   title:"yightziam project",                 // название сайта
-  logo:"🐼",                        // эмодзи-логотип (или оставь пустым "")
+  logo:"yight.jpg",                        // эмодзи-логотип (или оставь пустым "")
   tagline:"Играй прямо в браузере или скачивай!",
   footer:"Сделано с любовью, ZARI project",            // текст внизу
   links:[                           // ссылки внизу (можно удалить все)
@@ -101,7 +101,7 @@ const C=dk?{bg1:"#17130f",bg2:"#2a2018",tx:"#f3e6d3",cd:"#2c241b"}:{bg1:T.bg1,bg
 const st=document.documentElement.style;
 st.setProperty("--ac",T.accent);st.setProperty("--bg1",C.bg1);st.setProperty("--bg2",C.bg2);st.setProperty("--tx",C.tx);st.setProperty("--cd",C.cd);st.setProperty("--r",T.radius+"px");
 st.setProperty("--ff",({serif:"Georgia,serif",mono:"ui-monospace,Menlo,monospace",round:'"Trebuchet MS",system-ui,sans-serif'})[T.font]||"system-ui,-apple-system,Segoe UI,sans-serif");
-document.title=SITE.title;$("logo").textContent=SITE.logo;$("t").textContent=SITE.title;$("sub").textContent=SITE.tagline;
+document.title=SITE.title;$("logo").innerHTML='<img src="'+SITE.logo+'" alt="Logo" style="width:64px;height:64px;object-fit:contain;border-radius:14px;">';$("t").textContent=SITE.title;$("sub").textContent=SITE.tagline;
 $("ft").innerHTML=esc(SITE.footer)+(SITE.links.length?"<br>":"")+SITE.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+esc(l.t)+'</a>').join("");
 let tag="",qs="";
 const all=[...new Set(GAMES.flatMap(g=>g.tags||[]))];
